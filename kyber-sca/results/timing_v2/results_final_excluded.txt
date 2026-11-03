@@ -1,0 +1,16 @@
+night1_dell/crypto_kem_ml-kem-1024_m4fstack_dudectv2c1: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-1024_m4fstack_dudectv2c2: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-1024_m4fstack_dudectv2c3: invalid (220 failed checks)
+night1_dell/crypto_kem_ml-kem-1024_m4fstack_dudectv2c3_invalid1: invalid (220 failed checks)
+night1_dell/crypto_kem_ml-kem-512_m4fspeed_dudectv2c1: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-512_m4fspeed_dudectv2c2: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-512_m4fspeed_dudectv2c3: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-512_m4fstack_dudectv2c1: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-512_m4fstack_dudectv2c2: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-512_m4fstack_dudectv2c3: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fspeed_dudectv2c1: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fspeed_dudectv2c2: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fspeed_dudectv2c3: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fstack_dudectv2c1: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fstack_dudectv2c2: firmware not in the archived pristine binaries
+night1_dell/crypto_kem_ml-kem-768_m4fstack_dudectv2c3: firmware not in the archived pristine binaries

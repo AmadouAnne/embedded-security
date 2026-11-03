@@ -1,0 +1,34 @@
+start 2026-10-28T11:59:52Z, 30 campaigns
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fspeed_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1642 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fspeed_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1634 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fspeed_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2207 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1653 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1647 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=220, end_consistent=False, VALID=False, 2223 s
+rerun crypto_kem_ml-kem-1024_m4fstack_dudectv2c3
+../traces/timing/v2/night1/crypto_kem_ml-kem-1024_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=220, end_consistent=False, VALID=False, 2223 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeed_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 868 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeed_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 864 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeed_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1082 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeedks_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 894 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeedks_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 890 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fspeedks_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1120 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 870 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 866 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-512_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1084 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fspeed_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1178 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fspeed_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1172 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fspeed_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1536 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1184 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1178 s
+../traces/timing/v2/night1/crypto_kem_ml-kem-768_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1546 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-1024_clean_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2667 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-1024_clean_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2657 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-1024_clean_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 3611 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-512_clean_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1380 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-512_clean_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1374 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-512_clean_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1765 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-768_clean_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1961 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-768_clean_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1955 s
+../traces/timing/v2/night1/mupq_pqclean_crypto_kem_ml-kem-768_clean_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2589 s
+end 2026-10-29T01:45:27Z

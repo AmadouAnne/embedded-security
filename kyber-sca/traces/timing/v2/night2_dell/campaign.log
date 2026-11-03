@@ -1,0 +1,27 @@
+start 2026-11-02T15:53:25Z, 25 campaigns
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fspeed_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 868 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fspeed_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 864 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fspeed_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1080 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 870 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 866 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1084 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fspeed_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1178 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fspeed_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1174 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fspeed_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1538 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1184 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1178 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1544 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-1024_m4fstack_dudectv2c1: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1652 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-1024_m4fstack_dudectv2c2: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1646 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-1024_m4fstack_dudectv2c3: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2222 s
+../traces/timing/v2/night2/mupq_pqclean_crypto_kem_ml-kem-512_clean_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2160 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fspeed_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1300 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fstack_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1304 s
+../traces/timing/v2/night2/mupq_pqclean_crypto_kem_ml-kem-768_clean_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 3224 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fspeed_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1904 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-768_m4fstack_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1916 s
+../traces/timing/v2/night2/mupq_pqclean_crypto_kem_ml-kem-1024_clean_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 4564 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-1024_m4fspeed_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2784 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-1024_m4fstack_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2804 s
+../traces/timing/v2/night2/crypto_kem_ml-kem-512_m4fspeedks_dudectv2c4: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1350 s
+end 2026-11-03T03:38:04Z

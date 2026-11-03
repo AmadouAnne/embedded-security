@@ -1,0 +1,21 @@
+diff --git a/crypto_kem/ml-kem-768/m4fspeed/polyvec.c b/crypto_kem/ml-kem-768/m4fspeed/polyvec.c
+index a405e91..e9f69d1 100644
+--- a/crypto_kem/ml-kem-768/m4fspeed/polyvec.c
++++ b/crypto_kem/ml-kem-768/m4fspeed/polyvec.c
+@@ -53,13 +53,9 @@ void polyvec_compress(unsigned char *r, const polyvec *a)
+       for(k=0;k<4;k++) {
+         t[k]  = a->vec[i].coeffs[4*j+k];
+         t[k] += ((int16_t)t[k] >> 15) & KYBER_Q;
+-/*      t[k]  = ((((uint32_t)t[k] << 10) + KYBER_Q/2)/ KYBER_Q) & 0x3ff; */
+-        d0 = t[k];
+-        d0 <<= 10;
+-        d0 += 1665;
+-        d0 *= 1290167;
+-        d0 >>= 32;
+-        t[k] = d0 & 0x3ff;
++        /* KyberSlash1 positive control: pre-fix formula with a division by KYBER_Q */
++        t[k]  = ((((uint32_t)t[k] << 10) + KYBER_Q/2)/ KYBER_Q) & 0x3ff;
++        (void)d0;
+       }
+ 
+       r[0] = (t[0] >> 0);

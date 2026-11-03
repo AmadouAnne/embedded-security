@@ -1,0 +1,16 @@
+{
+ "hex": "../firmware/pqm4/bin/mupq_pqclean_crypto_kem_ml-kem-768_clean_dudectv2c4.hex",
+ "hex_sha256": "57cffcacb2c53118c2a8994dc18718fd2382ea68127acac55a2bcf2b87815ea8",
+ "cfg": "CFG,mupq_pqclean_crypto_kem_ml-kem-768_clean,class=4,n=100000,seed=539410654",
+ "end": "END,100000,0",
+ "errors": [],
+ "trials_received": 100000,
+ "indices_contiguous": true,
+ "malformed_lines": 0,
+ "failed_checks": 0,
+ "end_consistent": true,
+ "valid": true,
+ "smoke_test": false,
+ "wall_s": 3224.3,
+ "utc": "2026-11-02T23:22:36Z"
+}

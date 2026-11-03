@@ -1,0 +1,6 @@
+start 2026-11-03T07:52:55Z, 4 campaigns
+../traces/timing/v2/night3_c5/crypto_kem_ml-kem-768_m4fspeed_dudectv2c5: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1906 s
+../traces/timing/v2/night3_c5/crypto_kem_ml-kem-1024_m4fspeed_dudectv2c5: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 2786 s
+../traces/timing/v2/night3_c5/crypto_kem_ml-kem-512_m4fspeed_dudectv2c5: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1300 s
+../traces/timing/v2/night3_c5/crypto_kem_ml-kem-768_m4fstack_dudectv2c5: 100000 trials, contiguous=True, failed_checks=0, end_consistent=True, VALID=True, 1918 s
+end 2026-11-03T10:04:48Z

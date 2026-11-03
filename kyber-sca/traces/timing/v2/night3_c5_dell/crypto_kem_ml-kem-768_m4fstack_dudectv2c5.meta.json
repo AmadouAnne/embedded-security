@@ -1,0 +1,16 @@
+{
+ "hex": "../firmware/pqm4/bin/crypto_kem_ml-kem-768_m4fstack_dudectv2c5.hex",
+ "hex_sha256": "57bdf4e57156ff563ccdd55e4fc7e758cdfc58f550a66eba453503ff3e412801",
+ "cfg": "CFG,crypto_kem_ml-kem-768_m4fstack,class=5,n=100000,seed=539410654",
+ "end": "END,100000,0",
+ "errors": [],
+ "trials_received": 100000,
+ "indices_contiguous": true,
+ "malformed_lines": 0,
+ "failed_checks": 0,
+ "end_consistent": true,
+ "valid": true,
+ "smoke_test": false,
+ "wall_s": 1918.3,
+ "utc": "2026-11-03T10:04:48Z"
+}

@@ -1,0 +1,16 @@
+{
+ "hex": "../firmware/pqm4/bin/crypto_kem_ml-kem-512_m4fspeed_dudectv2c2.hex",
+ "hex_sha256": "42a8a8a0be8031ff17e6bccd461515e3309f14e5c326b3270f3056ad516f3e9e",
+ "cfg": "CFG,,class=2,n=100000,seed=539410654",
+ "end": null,
+ "errors": [],
+ "trials_received": 480,
+ "indices_contiguous": true,
+ "malformed_lines": 0,
+ "failed_checks": 0,
+ "end_consistent": false,
+ "valid": false,
+ "smoke_test": true,
+ "wall_s": 6.0,
+ "utc": "2026-10-28T11:31:35Z"
+}

@@ -1,0 +1,63 @@
+\begin{table}[t]
+\centering
+\caption{Welch $t$ between class~0 and class~1 for every campaign ($N=100{,}000$ each, about 50{,}000 per class). $=$: both classes have the same single cycle count (zero variance); $\infty$: both classes have zero variance and different counts. Bold: $|t|>4.5$. --: not measured. $^\dagger$KyberSlash positive control.}
+\label{tab:t}
+\setlength{\tabcolsep}{3pt}\small
+\begin{tabular}{llrrrrr}
+\toprule
+Set & Impl. & C1 & C2 & C3 & C4 & C5 \\
+\midrule
+ML-KEM-512 & \texttt{clean} & $=$ & $=$ & \textbf{23\,285.5} & $-$3.5 & -- \\
+ML-KEM-512 & \texttt{m4fspeed} & $=$ & $=$ & \textbf{$\infty$} & 0.8 & 0.8 \\
+ML-KEM-512 & \texttt{m4fstack} & $=$ & $=$ & \textbf{348\,811.0} & 1.4 & -- \\
+\midrule
+ML-KEM-768 & \texttt{clean} & $=$ & $=$ & \textbf{19\,492.6} & 1.9 & -- \\
+ML-KEM-768 & \texttt{m4fspeed} & $=$ & $=$ & \textbf{$\infty$} & \textbf{$-$11\,216.0} & $=$ \\
+ML-KEM-768 & \texttt{m4fstack} & $=$ & $=$ & \textbf{43\,155.3} & $=$ & $=$ \\
+\midrule
+ML-KEM-1024 & \texttt{clean} & $=$ & $=$ & \textbf{22\,789.3} & $-$0.4 & -- \\
+ML-KEM-1024 & \texttt{m4fspeed} & $=$ & $=$ & \textbf{$\infty$} & \textbf{$-$15\,863.4} & \textbf{12\,864.0} \\
+ML-KEM-1024 & \texttt{m4fstack} & $=$ & $=$ & \textbf{$\infty$} & $=$ & -- \\
+\midrule
+ML-KEM-512 & \texttt{m4fspeedks}$^\dagger$ & \textbf{$-$1\,877.5} & \textbf{$-$306.2} & \textbf{104.4} & \textbf{36.2} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Cycle counts (minimum--maximum) of class~0 (fixed valid ciphertext) and class~1 in C3, C4 and C5, with the number of distinct values. Each row is a separate binary; C3, C4 and C5 binaries differ in code layout.}
+\label{tab:cycles}
+\setlength{\tabcolsep}{3pt}
+\scriptsize
+\begin{tabular}{lllrrrr}
+\toprule
+Set & Impl. & Class & Class 0 & dist. & Class 1 & dist. \\
+\midrule
+ML-KEM-512 & \texttt{clean} & C3 & 847\,712 & 1 & 847\,699--847\,701 & 2 \\
+ML-KEM-512 & \texttt{clean} & C4 & 847\,700--847\,704 & 3 & 847\,700--847\,704 & 3 \\
+ML-KEM-512 & \texttt{m4fspeed} & C3 & 408\,579 & 1 & 408\,572 & 1 \\
+ML-KEM-512 & \texttt{m4fspeed} & C4 & 408\,609--408\,614 & 3 & 408\,609--408\,614 & 3 \\
+ML-KEM-512 & \texttt{m4fspeed} & C5 & 408\,609--408\,614 & 3 & 408\,609--408\,614 & 3 \\
+ML-KEM-512 & \texttt{m4fstack} & C3 & 410\,821 & 1 & 410\,813--410\,814 & 2 \\
+ML-KEM-512 & \texttt{m4fstack} & C4 & 410\,853--410\,855 & 2 & 410\,853 & 1 \\
+\midrule
+ML-KEM-768 & \texttt{clean} & C3 & 1\,321\,902 & 1 & 1\,321\,890--1\,321\,892 & 2 \\
+ML-KEM-768 & \texttt{clean} & C4 & 1\,321\,908--1\,321\,912 & 3 & 1\,321\,908--1\,321\,912 & 3 \\
+ML-KEM-768 & \texttt{m4fspeed} & C3 & 672\,934 & 1 & 672\,927 & 1 \\
+ML-KEM-768 & \texttt{m4fspeed} & C4 & 672\,929--672\,932 & 2 & 672\,932 & 1 \\
+ML-KEM-768 & \texttt{m4fspeed} & C5 & 672\,989 & 1 & 672\,989 & 1 \\
+ML-KEM-768 & \texttt{m4fstack} & C3 & 678\,845 & 1 & 678\,839--678\,841 & 2 \\
+ML-KEM-768 & \texttt{m4fstack} & C4 & 678\,843 & 1 & 678\,843 & 1 \\
+ML-KEM-768 & \texttt{m4fstack} & C5 & 678\,896 & 1 & 678\,896 & 1 \\
+\midrule
+ML-KEM-1024 & \texttt{clean} & C3 & 1\,923\,445 & 1 & 1\,923\,430--1\,923\,432 & 2 \\
+ML-KEM-1024 & \texttt{clean} & C4 & 1\,923\,459--1\,923\,461 & 2 & 1\,923\,459--1\,923\,461 & 2 \\
+ML-KEM-1024 & \texttt{m4fspeed} & C3 & 1\,046\,538 & 1 & 1\,046\,533 & 1 \\
+ML-KEM-1024 & \texttt{m4fspeed} & C4 & 1\,046\,489--1\,046\,490 & 2 & 1\,046\,490 & 1 \\
+ML-KEM-1024 & \texttt{m4fspeed} & C5 & 1\,046\,486 & 1 & 1\,046\,485--1\,046\,486 & 2 \\
+ML-KEM-1024 & \texttt{m4fstack} & C3 & 1\,056\,059 & 1 & 1\,056\,050 & 1 \\
+ML-KEM-1024 & \texttt{m4fstack} & C4 & 1\,055\,992 & 1 & 1\,055\,992 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

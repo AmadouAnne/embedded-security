@@ -171,7 +171,7 @@ mean0 == mean1 exactly: no distinguishable timing difference was observed
 between the two classes at this sample size.
 ```
 
-N=90,525 real trials: every single one, in both classes, took **exactly**
+N=90,524 real trials: every single one, in both classes, took **exactly**
 408,562 cycles — zero variance, not just a low t-statistic. Checked against
 a control experiment (identical harness applied to `crypto_kem_keypair`,
 known to have data-dependent timing) to rule out a broken measurement
@@ -183,6 +183,51 @@ shows no detectable cycle-count-level timing difference between accept and
 implicit-rejection paths — see [`timing/README.md`](timing/README.md)'s
 Next steps for what generalizing this further would need (larger N, other
 implementations/parameter sets, more differential ciphertext classes).
+
+### Timing study v2 (pre-registered): nine implementations, positive control, phantom leaks
+
+This first campaign was then extended into a pre-registered study. The paper is in
+[`paper/latex/`](paper/latex/) (`main.pdf`); the protocol and its two amendments, time-stamped
+with OpenTimestamps before each measurement wave, are in [`paper/`](paper/)
+(`PREREGISTRATION_v2*.md`, `prereg_v2_*/`). Scope:
+
+- **Implementations:** the nine PQM4 implementations of ML-KEM-512/768/1024 (`clean`, `m4fspeed`,
+  `m4fstack`), plus a positive control, `m4fspeedks`, with the pre-KyberSlash divisions restored.
+- **Class-1 inputs:** C1 random bytes, C2 one modified byte, C3 fresh valid ciphertexts,
+  C4 C3 with matched code before the call, C5 A/A test.
+- **Size:** N = 100,000 per campaign.
+
+Summary of the results:
+
+- **C1 and C2:** both classes have exactly the same cycle count for all nine implementations, and
+  the control is detected in every class.
+- **C3 (fresh valid ciphertexts):** all nine implementations are flagged, with deterministic
+  differences of 4 to 15 cycles.
+- **C4 (matched code):** the difference disappears for seven of the nine.
+- **C5 (A/A test):** the harness alone yields |t| = 12,864 on identical bytes for ML-KEM-1024
+  `m4fspeed`.
+- **Functional bug:** the per-trial checks exposed a bug in PQM4's ML-KEM-1024 `m4fstack`
+  (fixed upstream in mupq/pqm4#407), backported in our fork.
+
+Where everything is:
+
+| What | Where |
+|---|---|
+| Firmware (fork `AmadouAnne/pqm4`, branch `nucleo-f411re-sca`) | `firmware/pqm4/common/dudect_v2.c`, `mk/dudect_v2.mk` |
+| Every measured binary, with `SHA256SUMS` | [`firmware/binaries_v2/`](firmware/binaries_v2/) |
+| Raw data (CSV and metadata of every campaign, including excluded and invalid ones) | [`traces/timing/v2/`](traces/timing/v2/) |
+| Capture, run and analysis scripts | [`timing/`](timing/) (`*_v2.py`, `run_campaign_v2.sh`) |
+| Final table and the list of excluded campaigns with their reason | [`results/timing_v2/`](results/timing_v2/) |
+
+To reproduce the table and the figure from the raw data:
+
+```
+cd timing
+python3 consolidate_v2.py ../traces/timing/v2/night1_dell ../traces/timing/v2/night2_dell \
+    ../traces/timing/v2/night3_c5_dell --prereg-dir ../paper --out ../results/timing_v2/results_final.csv
+python3 make_tables_v2.py ../results/timing_v2/results_final.csv ../paper/latex/tables_v2.tex
+python3 make_figure_v2.py .. ../paper/latex/fig_phantom.pdf
+```
 
 ## Planned layout
 
