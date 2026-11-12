@@ -186,7 +186,8 @@ implementations/parameter sets, more differential ciphertext classes).
 
 ### Timing study v2 (pre-registered): nine implementations, positive control, phantom leaks
 
-This first campaign was then extended into a pre-registered study. The paper is in
+This first campaign was then extended into a pre-registered study, published as a preprint:
+[Cryptology ePrint Archive 2026/2744](https://eprint.iacr.org/2026/2744). The paper is in
 [`paper/latex/`](paper/latex/) (`main.pdf`); the protocol and its two amendments, time-stamped
 with OpenTimestamps before each measurement wave, are in [`paper/`](paper/)
 (`PREREGISTRATION_v2*.md`, `prereg_v2_*/`). Scope:
