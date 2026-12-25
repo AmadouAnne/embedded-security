@@ -1,0 +1,161 @@
+diff --git a/src/framework/facade/call_scheduling_framework.adb b/src/framework/facade/call_scheduling_framework.adb
+index 112fd0d..6b1ea85 100755
+--- a/src/framework/facade/call_scheduling_framework.adb
++++ b/src/framework/facade/call_scheduling_framework.adb
+@@ -1702,12 +1702,24 @@ package body call_scheduling_framework is
+       loop
+          if (rt.entries (i).item /= null) then
+             if output /= xml_output then
+-               result :=
+-                 result
+-                 & lb_tab4
+-                 & rt.entries (i).item.name
+-                 & To_Unbounded_String (" =>")
+-                 & Integer'image (Integer (rt.entries (i).data));
++               -- Natural'Last marks a task whose priority level is
++               -- overloaded (see the fixed priority feasibility test)
++               --
++               if rt.entries (i).data >= Double (Natural'Last) then
++                  result :=
++                    result
++                    & lb_tab4
++                    & rt.entries (i).item.name
++                    & To_Unbounded_String
++                        (" => unbounded (level utilization > 1)");
++               else
++                  result :=
++                    result
++                    & lb_tab4
++                    & rt.entries (i).item.name
++                    & To_Unbounded_String (" =>")
++                    & Integer'image (Integer (rt.entries (i).data));
++               end if;
+             else
+                result :=
+                  result
+diff --git a/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.adb b/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.adb
+index db0760e..7b1ab57 100755
+--- a/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.adb
++++ b/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.adb
+@@ -117,11 +117,17 @@ package body feasibility_test
+       the_cores       := build_core_table (a_processor);
+       processor_bound := processor_bound * Double (the_cores.nb_entries);
+ 
++      -- When the processor utilization exceeds the bound, the response
++      -- times are still computed, priority level by priority level:
++      -- the tasks whose level utilization does not exceed the bound keep
++      -- a finite worst case response time, the others are reported as
++      -- unbounded (see level_utilization below).
++      --
+       if
+         (processor_utilization_over_period (my_sys.tasks, processor_name) >
+          processor_bound)
+       then
+-         raise processor_utilization_exceeded;
++         msg := msg & To_Unbounded_String (" processor overloaded : response times computed per priority level. ");
+       end if;
+ 
+       -- Compute response time
+@@ -168,11 +174,17 @@ package body feasibility_test
+ 
+       processor_bound := processor_bound * Double (the_cores.nb_entries);
+ 
++      -- When the processor utilization exceeds the bound, the response
++      -- times are still computed, priority level by priority level:
++      -- the tasks whose level utilization does not exceed the bound keep
++      -- a finite worst case response time, the others are reported as
++      -- unbounded (see level_utilization below).
++      --
+       if
+         (processor_utilization_over_period (my_sys.tasks, processor_name) >
+          processor_bound)
+       then
+-         raise processor_utilization_exceeded;
++         msg := msg & To_Unbounded_String (" processor overloaded : response times computed per priority level. ");
+       end if;
+ 
+       -- check start time
+@@ -226,11 +238,17 @@ package body feasibility_test
+ 
+       processor_bound := processor_bound * Double (the_cores.nb_entries);
+ 
++      -- When the processor utilization exceeds the bound, the response
++      -- times are still computed, priority level by priority level:
++      -- the tasks whose level utilization does not exceed the bound keep
++      -- a finite worst case response time, the others are reported as
++      -- unbounded (see level_utilization below).
++      --
+       if
+         (processor_utilization_over_period (my_sys.tasks, processor_name) >
+          processor_bound)
+       then
+-         raise processor_utilization_exceeded;
++         msg := msg & To_Unbounded_String (" processor overloaded : response times computed per priority level. ");
+       end if;
+ 
+       -- Check start time
+@@ -256,6 +274,34 @@ package body feasibility_test
+ 
+    end compute_response_time;
+ 
++   -- Utilization of priority level i : every task with a priority higher
++   -- than or equal to the priority of the task. If it exceeds 1, the level-i
++   -- busy period never ends and the response time of the task is unbounded,
++   -- whatever the lower priority tasks do.
++   --
++   function level_utilization
++     (my_tasks     : in tasks_set;
++      current_task : in generic_task_ptr) return Double
++   is
++      iterator2 : tasks_iterator;
++      taskj     : generic_task_ptr;
++      u         : Double := 0.0;
++   begin
++      reset_iterator (my_tasks, iterator2);
++      loop
++         current_element (my_tasks, taskj, iterator2);
++         if taskj.priority >= current_task.priority then
++            u :=
++              u +
++              Double (taskj.capacity) /
++                Double (periodic_task_ptr (taskj).period);
++         end if;
++         exit when is_last_element (my_tasks, iterator2);
++         next_element (my_tasks, iterator2);
++      end loop;
++      return u;
++   end level_utilization;
++
+    -- compute the value of level-i busy period
+    --
+    function compute_l
+@@ -608,7 +654,12 @@ package body feasibility_test
+             response_time.entries (i).item := taski;
+             response_time.nb_entries       := response_time.nb_entries + 1;
+ 
+-            if (my_scheduler.parameters.preemptive_type = not_preemptive) then
++            if level_utilization (tmp, taski) > 1.0 then
++               -- The level-i busy period never ends : unbounded response time
++               --
++               response_time.entries (i).data := unbounded_response_time;
++
++            elsif (my_scheduler.parameters.preemptive_type = not_preemptive) then
+                -- Find the maximum for Ri in [0..Q]
+                --
+                q  := 0;
+diff --git a/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.ads b/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.ads
+index 4cb5cfa..d638085 100755
+--- a/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.ads
++++ b/src/framework/feasibility_tests/feasibility_test-periodic_task_worst_case_response_time_fixed_priority.ads
+@@ -67,6 +67,11 @@ with cache_access_profile_set;     use cache_access_profile_set;
+ package feasibility_test.periodic_task_worst_case_response_time_fixed_priority
+   is
+ 
++   -- Response time given to a task whose priority level is overloaded
++   -- (level utilization > 1) : its worst case response time is unbounded.
++   --
++   unbounded_response_time : constant Double := Double (Natural'Last);
++
+    procedure compute_response_time
+      (my_scheduler              : in     rm_scheduler;
+       my_sys                    : in     system;

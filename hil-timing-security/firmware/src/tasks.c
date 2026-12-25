@@ -1,3 +1,4 @@
+#include "jlog.h"
 #include "tasks.h"
 #include "runtime.h"
 #include "timing.h"
@@ -79,7 +80,8 @@ static void periodic_task(void *arg)
         uint32_t exec = acct_exec_sample(acct, &end) - e0;
         uint32_t response = end - release;
 
-        if (response > period_cyc)
+        /* 64-bit response: the 32-bit one wraps after 42.95 s of backlog. */
+        if (jlog_job(d->tid, k, g_epoch_tick + k * period, response, period_cyc) > period_cyc)
             flags |= TF_DEADLINE_MISS;
 
         uint32_t m0 = cyc_now();
@@ -223,6 +225,7 @@ static void boot_task(void *arg)
     measure_calibration();
     workload_init();
     monitor_init();
+    jlog_init();
 
     for (unsigned i = 0; i < N_WORKLOAD_TASKS; i++)
         spawn(&workload[i]);
@@ -238,6 +241,7 @@ static void boot_task(void *arg)
     g_epoch_tick = now + pdMS_TO_TICKS(20);
     g_epoch_cyc = now_cyc + pdMS_TO_TICKS(20) * CYC_PER_TICK;
     g_end_tick = g_epoch_tick + pdMS_TO_TICKS(g_cfg.duration_ms);
+    jlog_start(g_epoch_tick, g_end_tick);
     vTaskDelete(NULL);
 }
 

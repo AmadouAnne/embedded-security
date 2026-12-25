@@ -117,6 +117,41 @@ the measured kernel release latency. The X2 overload runs (`hil/overload_x2.*`)
 read the on-target monitor state over the ST-LINK after each run
 (`hil/overload_readout.py`).
 
+## Revision of the ESL letter (December 2026)
+
+Version 2.0 of the dataset,
+[doi:10.5281/zenodo.25630039](https://doi.org/10.5281/zenodo.25630039)
+(all versions: [doi:10.5281/zenodo.23079749](https://doi.org/10.5281/zenodo.23079749)),
+holds the data of the revised letter. It adds the following to version 1.0:
+
+- **Frozen RAM journal (firmware V2, `FW_VERSION` 0x0110).** `firmware/src/jlog.c` keeps, for every task, the released and completed jobs, the deadline misses and the maximum response time in 64-bit cycles. The tick freezes a copy at the end of the measurement window, and the host reads it over the ST-LINK after the run (`hil/jlog_readout.py`). The response times no longer wrap at 42.95 s.
+- **Pre-registered campaign V2.** It has 50 runs of 60 s at 0, 50, 60, 70 and 80 % attacker load (`hil/campaign_v2.toml`, `hil/campaign_v2.sh`, unattended launch with `hil/run_unattended.sh`). The plan, the predictions and their OpenTimestamps proof are in `docs/prereg_v2/`.
+- **Analysis scripts:**
+  - `analysis/campaign_v2.py`: validity, hypotheses and Table III;
+  - `analysis/campaign_v2_consistency.py`: consistency checks of the journals;
+  - `analysis/revision_esl.py`: RTA worked example, frozen-J check, unwrapping of the X2 response times, equal-window maxima;
+  - `analysis/e5_mitigation.py`: exploratory detection/demotion runs.
+- **Cheddar cross-check.** `analysis/cheddar_rta.py` runs the same response-time analysis with the [Cheddar](https://beru.univ-brest.fr/cheddar/) tool. `external/cheddar_level_analysis.patch` extends Cheddar's fixed-priority test to proceed priority level by priority level, so that it still analyses the tasks above an overloading partition. `analysis/cheddar_nonregression.py` compares the extended tool with the original on Cheddar's own models.
+
+From the unpacked record:
+
+```sh
+cd code/analysis
+export SARE_RAW=../../raw SARE_PROC=../../processed SARE_TEX=../../results/tables SARE_PREREG=../../docs/prereg_v2
+python campaign_v2.py
+python campaign_v2_consistency.py
+python revision_esl.py
+python e5_mitigation.py
+```
+
+To rebuild the Cheddar binary, run these from this directory:
+
+1. Clone Cheddar into `external/cheddar` and check out commit `29e73f5`.
+2. Apply `external/cheddar_level_analysis.patch`.
+3. Run `external/build_cheddar_response_time.sh`, which needs Docker.
+
+The scripts look for the binary at `external/cheddar/src/response_time` by default; set `CHEDDAR_BIN` to use another path.
+
 ## Before the campaign: calibration
 
 The `work_units` in `campaign.toml` set each task's computational cost. Tune

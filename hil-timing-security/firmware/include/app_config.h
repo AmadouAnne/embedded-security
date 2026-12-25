@@ -8,7 +8,7 @@
 
 #include <stdint.h>
 
-#define FW_VERSION          0x0100u
+#define FW_VERSION          0x0110u
 #define PROTO_VERSION       6u
 
 #define CPU_HZ              100000000u

@@ -1,5 +1,6 @@
 #include "timing.h"
 #include "app_config.h"
+#include "jlog.h"
 #include "FreeRTOS.h"
 #include "task.h"
 
@@ -54,7 +55,9 @@ void timing_tick_origin(uint32_t *tick, uint32_t *cyc)
 void vApplicationTickHook(void)
 {
     extern void mitigation_tick(uint32_t tick);
-    mitigation_tick(xTaskGetTickCountFromISR());
+    uint32_t tick = xTaskGetTickCountFromISR();
+    mitigation_tick(tick);
+    jlog_tick(tick);
 }
 
 uint32_t link_timestamp(void)

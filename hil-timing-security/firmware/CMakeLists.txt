@@ -14,7 +14,7 @@ set(MCU_FLAGS -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard)
 
 add_executable(sare_fw.elf
   src/main.c src/bsp_stm32f411.c src/timing.c src/trace.c src/link.c
-  src/tasks.c src/workload.c src/syscalls.c src/monitor.c src/attack.c
+  src/tasks.c src/workload.c src/syscalls.c src/monitor.c src/attack.c src/jlog.c
   ${DEV}/Source/Templates/system_stm32f4xx.c
   ${DEV}/Source/Templates/gcc/startup_stm32f411xe.s
   ${RTOS}/tasks.c ${RTOS}/list.c ${RTOS}/queue.c

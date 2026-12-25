@@ -1,0 +1,2 @@
+ee5d707ba219fe29a95f9ceeca4510d69a43e5d0179c57a664a28651a209681c  firmware/build/sare_fw.bin
+build_id a89eee1190eed6e8

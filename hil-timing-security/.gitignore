@@ -17,3 +17,7 @@ data/raw/
 data/bringup/
 .cache/
 paper/
+
+# Cheddar clone and binaries used by analysis/cheddar_*.py (see README)
+external/cheddar/
+external/response_time_upstream_*

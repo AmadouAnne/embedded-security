@@ -1,0 +1,71 @@
+{
+ "J_us": 9.95,
+ "attack_overhead_us": 5.0900000000001455,
+ "predictions_R_over_D": {
+  "p13_l500": {
+   "sensor": 0.129,
+   "control": 0.796,
+   "nav": 0.915,
+   "health": 0.785,
+   "security": 0.993,
+   "logging": 0.599
+  },
+  "p9_l500": {
+   "sensor": 0.129,
+   "control": 0.233,
+   "nav": 0.235,
+   "health": 0.785,
+   "security": 0.993,
+   "logging": 0.599
+  },
+  "p13_l600": {
+   "sensor": 0.129,
+   "control": 0.896,
+   "nav": null,
+   "health": null,
+   "security": null,
+   "logging": null
+  },
+  "p9_l600": {
+   "sensor": 0.129,
+   "control": 0.233,
+   "nav": 0.235,
+   "health": null,
+   "security": null,
+   "logging": null
+  },
+  "p13_l700": {
+   "sensor": 0.129,
+   "control": 0.996,
+   "nav": null,
+   "health": null,
+   "security": null,
+   "logging": null
+  },
+  "p9_l700": {
+   "sensor": 0.129,
+   "control": 0.233,
+   "nav": 0.235,
+   "health": null,
+   "security": null,
+   "logging": null
+  },
+  "p13_l800": {
+   "sensor": 0.129,
+   "control": null,
+   "nav": null,
+   "health": null,
+   "security": null,
+   "logging": null
+  },
+  "p9_l800": {
+   "sensor": 0.129,
+   "control": 0.233,
+   "nav": 0.235,
+   "health": null,
+   "security": null,
+   "logging": null
+  }
+ },
+ "note": "RTA with E1_ref MOETs; None = unschedulable (R > D). Self-suspending logging not modelled. Written before measuring l600/l700/l800 with post-run counters."
+}
